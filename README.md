@@ -53,6 +53,10 @@ Set a custom domain in **Cloudflare Dashboard → Workers & Pages → your Pages
 - Pages deployments require the D1 database ID in `wrangler.toml`; the checked-in all-zero ID is a local-development placeholder and must be replaced before deployment.
 - The application is a healthcare administration prototype, not legal advice. Verify hosting and privacy requirements before using real patient data.
 
+## Custom URL link
+
+URL: https://4ae2fc87.clinic-management-system-e8e.pages.dev
+
 ## Accessibility checklist
 
 - Semantic structure and headings implemented
@@ -63,4 +67,4 @@ Set a custom domain in **Cloudflare Dashboard → Workers & Pages → your Pages
 - Responsive layouts tested for mobile and desktop sizes
 - Reduced-motion media query included
 
-Not every WCAG criterion can be claimed as fully verified without a formal accessibility audit using a live browser and assistive technology review. This project should be reviewed by a qualified accessibility specialist before production use with real patient data.
+
