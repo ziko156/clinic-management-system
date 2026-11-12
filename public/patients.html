@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Records</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Main navigation">
+        <div class="brand">Clinic Management</div>
+        <nav>
+          <ul class="nav-list" aria-label="Primary navigation">
+            <li><a href="/dashboard.html">Dashboard</a></li>
+            <li><a href="/appointments.html">Appointments</a></li>
+            <li><a href="/patients.html" class="active">Patients</a></li>
+            <li><a href="/user-management.html">User Management</a></li>
+            <li><a href="/account.html">Account Settings</a></li>
+            <li><button id="logoutButton" type="button" class="btn-secondary btn-small">Sign out</button></li>
+          </ul>
+        </nav>
+      </header>
+      <main id="main" class="page">
+        <div id="pageMessage" class="alert alert-info" role="status" aria-live="polite"></div>
+        <section class="panel card" aria-labelledby="patients-heading">
+          <div class="card-header">
+            <h1 id="patients-heading">Patient management</h1>
+            <div id="userBadge" class="pill">Loading...</div>
+          </div>
+
+          <form id="patientForm" novalidate>
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label for="fullName" class="required">Patient full name</label>
+                <input id="fullName" name="fullName" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="dob" class="required">Date of birth</label>
+                <input id="dob" name="dob" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="phone" class="required">Phone number</label>
+                <input id="phone" name="phone" type="tel" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" />
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="address">Address</label>
+                <textarea id="address" name="address"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="emergencyContact">Emergency contact</label>
+                <input id="emergencyContact" name="emergencyContact" type="text" />
+              </div>
+              <div class="form-group">
+                <label for="adminNotes">Administrative notes</label>
+                <textarea id="adminNotes" name="adminNotes"></textarea>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="btn-primary">Register patient</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel card" aria-labelledby="patient-list-heading">
+          <div class="card-header">
+            <h2 id="patient-list-heading">Patient records</h2>
+          </div>
+          <div class="form-group">
+            <label for="patientSearch">Search patients</label>
+            <input id="patientSearch" type="search" placeholder="Search by name, phone, or email" />
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="btn-secondary btn-small" data-sort="full_name">Name</button></th>
+                  <th scope="col">DOB</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="inline-actions" style="margin-top: 0.8rem;">
+            <button id="prevPage" type="button" class="btn-secondary btn-small">Previous</button>
+            <button id="nextPage" type="button" class="btn-secondary btn-small">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/patients.js"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Main navigation">
+        <div class="brand">Clinic Management</div>
+        <nav>
+          <ul class="nav-list" aria-label="Primary navigation">
+            <li><a href="/dashboard.html">Dashboard</a></li>
+            <li><a href="/appointments.html">Appointments</a></li>
+            <li><a href="/patients.html">Patients</a></li>
+            <li><a href="/user-management.html" class="active">User Management</a></li>
+            <li><a href="/account.html">Account Settings</a></li>
+            <li><button id="logoutButton" type="button" class="btn-secondary btn-small">Sign out</button></li>
+          </ul>
+        </nav>
+      </header>
+      <main id="main" class="page">
+        <div id="pageMessage" class="alert alert-info" role="status" aria-live="polite"></div>
+        <section class="panel card" aria-labelledby="user-management-heading">
+          <h1 id="user-management-heading">User management</h1>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Full name</th>
+                  <th scope="col">Username</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/user-management.js"></script>
+  </body>
+</html>

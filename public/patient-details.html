@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Details</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Main navigation">
+        <div class="brand">Clinic Management</div>
+        <nav>
+          <ul class="nav-list" aria-label="Primary navigation">
+            <li><a href="/dashboard.html">Dashboard</a></li>
+            <li><a href="/appointments.html">Appointments</a></li>
+            <li><a href="/patients.html">Patients</a></li>
+            <li><a href="/user-management.html">User Management</a></li>
+            <li><a href="/account.html">Account Settings</a></li>
+            <li><button id="logoutButton" type="button" class="btn-secondary btn-small">Sign out</button></li>
+          </ul>
+        </nav>
+      </header>
+      <main id="main" class="page">
+        <div id="pageMessage" class="alert alert-info" role="status" aria-live="polite"></div>
+        <section class="panel card" aria-labelledby="patientDetailsHeading">
+          <div class="card-header">
+            <h1 id="patientDetailsHeading">Patient details</h1>
+            <div id="userBadge" class="pill">Loading...</div>
+          </div>
+          <div id="patientSummary"></div>
+        </section>
+
+        <section class="panel card" aria-labelledby="clinicalNotesHeading">
+          <h2 id="clinicalNotesHeading">Clinical notes</h2>
+          <form id="noteForm" novalidate>
+            <div class="form-group">
+              <label for="noteContent" class="required">New note</label>
+              <textarea id="noteContent" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Save note</button>
+          </form>
+          <div id="notesList" style="margin-top: 1rem;"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/patient-details.js"></script>
+  </body>
+</html>

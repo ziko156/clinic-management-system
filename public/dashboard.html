@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Main navigation">
+        <div class="brand">Clinic Management</div>
+        <nav>
+          <ul class="nav-list" aria-label="Primary navigation">
+            <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="/appointments.html">Appointments</a></li>
+            <li><a href="/patients.html">Patients</a></li>
+            <li><a href="/user-management.html">User Management</a></li>
+            <li><a href="/account.html">Account Settings</a></li>
+            <li><button id="logoutButton" type="button" class="btn-secondary btn-small">Sign out</button></li>
+          </ul>
+        </nav>
+      </header>
+      <main id="main" class="page">
+        <div id="pageMessage" class="alert alert-info" role="status" aria-live="polite"></div>
+        <section class="panel card" aria-labelledby="dashboard-heading">
+          <div class="card-header">
+            <h1 id="dashboard-heading">Dashboard</h1>
+            <div id="userBadge" class="pill">Loading...</div>
+          </div>
+          <div class="grid grid-5" id="statsGrid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <article class="stat-card"><span class="label">Registered patients</span><span class="value" id="totalPatients">0</span></article>
+            <article class="stat-card"><span class="label">Today's appointments</span><span class="value" id="todaysAppointments">0</span></article>
+            <article class="stat-card"><span class="label">Upcoming appointments</span><span class="value" id="upcomingAppointments">0</span></article>
+            <article class="stat-card"><span class="label">Completed</span><span class="value" id="completedAppointments">0</span></article>
+            <article class="stat-card"><span class="label">Cancelled</span><span class="value" id="cancelledAppointments">0</span></article>
+          </div>
+        </section>
+
+        <section class="panel card" aria-labelledby="agenda-heading">
+          <h2 id="agenda-heading">Today's upcoming appointments</h2>
+          <div class="table-wrap">
+            <table class="table" aria-describedby="agenda-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="agendaTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
