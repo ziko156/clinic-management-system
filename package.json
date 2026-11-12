@@ -2,14 +2,13 @@
   "name": "clinic-management-system",
   "version": "1.0.0",
   "description": "Clinic appointment and patient notes management system",
-  "main": "app.js",
+  "private": true,
   "scripts": {
-    "start": "node app.js",
-    "dev": "node app.js",
-    "migrate": "node scripts/run-migrations.js",
-    "bootstrap-admin": "node scripts/bootstrap-admin.js",
-    "create-admin": "node scripts/create-admin.js",
-    "test": "node tests/smoke-test.js"
+    "dev:pages": "wrangler pages dev ./public",
+    "deploy:pages": "wrangler pages deploy ./public",
+    "db:migrate:local": "wrangler d1 migrations apply clinic-management-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply clinic-management-db --remote",
+    "create-d1-admin": "node scripts/create-d1-admin.js"
   },
   "keywords": [
     "clinic",
@@ -21,16 +20,12 @@
   "license": "MIT",
   "type": "commonjs",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12.0"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.0.3",
-    "connect-pg-simple": "^10.0.0",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "express-session": "^1.19.0",
-    "helmet": "^8.3.0",
-    "pg": "^8.23.1"
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
   }
 }

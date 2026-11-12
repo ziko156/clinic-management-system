@@ -1,11 +1,15 @@
+function isAuthPage() {
+  return ['/login.html', '/register.html', '/login', '/register'].includes(window.location.pathname);
+}
+
 const auth = {
   user: null,
   async loadCurrentUser() {
     try {
       const res = await fetch('/api/auth/me', { headers: { Accept: 'application/json' } });
       if (!res.ok) {
-        if (window.location.pathname !== '/login.html' && window.location.pathname !== '/register.html') {
-          window.location.href = '/login.html';
+        if (!isAuthPage()) {
+          window.location.href = '/login';
         }
         return null;
       }
@@ -13,8 +17,8 @@ const auth = {
       this.user = data.user;
       return data.user;
     } catch (error) {
-      if (window.location.pathname !== '/login.html' && window.location.pathname !== '/register.html') {
-        window.location.href = '/login.html';
+      if (!isAuthPage()) {
+        window.location.href = '/login';
       }
       return null;
     }
@@ -144,16 +148,16 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', async () => {
     const user = await auth.loadCurrentUser();
     auth.bindAuthUi();
-    if (user && (window.location.pathname === '/login.html' || window.location.pathname === '/register.html')) {
-      window.location.href = '/dashboard.html';
+    if (user && isAuthPage()) {
+      window.location.href = '/dashboard';
     }
   });
 } else {
   (async () => {
     const user = await auth.loadCurrentUser();
     auth.bindAuthUi();
-    if (user && (window.location.pathname === '/login.html' || window.location.pathname === '/register.html')) {
-      window.location.href = '/dashboard.html';
+    if (user && isAuthPage()) {
+      window.location.href = '/dashboard';
     }
   })();
 }

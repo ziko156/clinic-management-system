@@ -1,6 +1,6 @@
 # Clinic Management System
 
-A small clinic administration tool built with Express.js, PostgreSQL-ready database access, and vanilla HTML/CSS/JavaScript. It supports user sign-in, administrator approval, patient records, appointment scheduling, and patient notes.
+A clinic administration tool built with Cloudflare Pages Functions and D1. It supports user sign-in, administrator approval, patient records, appointment scheduling, and patient notes.
 
 ## Features
 
@@ -15,37 +15,45 @@ A small clinic administration tool built with Express.js, PostgreSQL-ready datab
 
 ## Local setup
 
-1. Copy `.env.example` to `.env` and update the values.
-2. Install dependencies:
-   `npm install`
-3. Run database migrations (PostgreSQL or the local SQLite fallback):
-   `npm run migrate`
-4. Create the initial administrator account:
-   `ADMIN_USERNAME=admin ADMIN_PASSWORD='ChangeMe123!' npm run create-admin`
-5. Start the application:
-   `npm start`
-6. Open `http://localhost:3000` in a browser.
+Use Node.js 22.12 or newer.
 
-## Get a live URL (Render)
+1. Install dependencies with `npm install`.
+2. Apply the local D1 schema: `npm run db:migrate:local`.
+3. Start the local Pages development server: `npm run dev:pages`.
+4. Open the local URL Wrangler prints.
 
-The included [Render Blueprint](./render.yaml) creates a public web service and a PostgreSQL database. To deploy:
+## Deploy to Cloudflare Pages
 
-1. Push this project to a GitHub or GitLab repository.
-2. Create a Render account, choose **New → Blueprint**, and connect that repository.
-3. Set the prompted `ADMIN_USERNAME` and `ADMIN_PASSWORD` values to credentials you choose. Do not commit them to the repository.
-4. Deploy the Blueprint. Render will assign an HTTPS URL to the web service; open that URL to sign in.
+The Pages deployment uses the `public/` directory for the website, Pages Functions for the API, and D1 for patient, appointment, account, and session data.
 
-The administrator is created on first startup only. Later restarts do not reset its password. The Blueprint uses Render's free plans for a demo: the web service may sleep when idle, and the free PostgreSQL database expires after 30 days. Upgrade to persistent paid resources before relying on the deployment. Do not store real patient information on this demo deployment; use a hosting and database setup that meets your clinic's privacy and regulatory requirements.
+1. Install dependencies and authenticate: `npm install` and `npx wrangler login`.
+2. Create a D1 database named `clinic-management-db`: `npx wrangler d1 create clinic-management-db`.
+3. Copy the database ID from Wrangler's output into `database_id` in [`wrangler.toml`](./wrangler.toml).
+4. Create the Pages project: `npx wrangler pages project create clinic-management-system`.
+5. Apply the D1 schema: `npm run db:migrate:remote`.
+6. Prepare the first administrator SQL. In PowerShell, set the account values and run the generator:
 
-## Default admin setup
+   ```powershell
+   $env:ADMIN_USERNAME = "your-admin-username"
+   $env:ADMIN_PASSWORD = "your-unique-strong-password"
+   $env:ADMIN_FULL_NAME = "Clinic Administrator"
+   npm run create-d1-admin
+   ```
 
-The first administrator can be created with the `create-admin` script. For production use, create a custom account and rotate the password as required.
+   Run the generated SQL once in the D1 console. The statement contains a password hash; keep it private and do not commit it.
+7. Deploy with `npm run deploy:pages -- --project-name clinic-management-system`.
+8. Open the Pages URL Wrangler reports and sign in with the administrator account.
+
+Set a custom domain in **Cloudflare Dashboard → Workers & Pages → your Pages project → Custom domains** after the first deployment. Do not store real patient information until your hosting configuration and applicable privacy/regulatory requirements have been reviewed.
+
+**Custom URL:** Add your custom URL after deployment
 
 ## Important notes
 
-This project is designed to be deployed with PostgreSQL in production. A local SQLite fallback is included so the app can run in a simple development environment without a PostgreSQL server installed. The user-facing application and route structure are the same; the database layer automatically selects the PostgreSQL driver when `DATABASE_URL` points to PostgreSQL.
+- Pages deployments require the D1 database ID in `wrangler.toml`; the checked-in all-zero ID is a local-development placeholder and must be replaced before deployment.
+- The application is a healthcare administration prototype, not legal advice. Verify hosting and privacy requirements before using real patient data.
 
-## Accessibility check list
+## Accessibility checklist
 
 - Semantic structure and headings implemented
 - Skip link included on public pages
@@ -55,8 +63,4 @@ This project is designed to be deployed with PostgreSQL in production. A local S
 - Responsive layouts tested for mobile and desktop sizes
 - Reduced-motion media query included
 
-Not every WCAG criterion can be claimed as fully verified without a formal accessibility audit using a live browser and assistive technology review. This project includes the main criteria and should be reviewed by a qualified accessibility specialist before production use with real patient data.
-
-## Privacy and legal note
-
-This application is a healthcare administration prototype and not legal advice. The clinic must verify its local, national, and hosting privacy obligations before storing real patient information.
+Not every WCAG criterion can be claimed as fully verified without a formal accessibility audit using a live browser and assistive technology review. This project should be reviewed by a qualified accessibility specialist before production use with real patient data.
